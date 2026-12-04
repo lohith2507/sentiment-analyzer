@@ -69,7 +69,7 @@ python app.py
 
 Requires a trained model at `models/sentiment-distilbert/`.
 
-Once it starts, open the local URL Gradio prints in the terminal (by default `http://127.0.0.1:7860`).
+Once it starts, open the local URL Gradio prints in the terminal (by default `http://127.0.0.1:7860`). If port 7860 is busy, Gradio picks the next free port and prints it.
 
 To predict from Python without the UI (run from the repo root):
 
