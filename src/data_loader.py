@@ -208,6 +208,12 @@ def save_splits(
     splits: dict[str, pd.DataFrame],
     output_dir: Path = PROCESSED_DIR,
 ) -> dict[str, Path]:
+    """Write each split to ``<name>.csv`` under ``output_dir``.
+
+    Creates ``output_dir`` if needed and keeps only ``text``, ``text_raw``,
+    ``sentiment``, ``source``, and ``label_id``. Returns the written paths
+    keyed by split name.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
     columns = ["text", "text_raw", "sentiment", "source", "label_id"]
     paths = {}
