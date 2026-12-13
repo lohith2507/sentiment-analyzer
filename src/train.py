@@ -95,6 +95,14 @@ def fine_tune(
     max_samples: int | None = None,
     class_weighting: bool = True,
 ) -> Path:
+    """Fine-tune the base model and save the best checkpoint to output_dir.
+
+    Loads cached train/val splits from processed_dir when present. When
+    max_samples is set, training uses at most that many rows and validation
+    uses at most 20% of that cap (at least 1 row). Class-weighted loss is on
+    unless class_weighting is false. Writes run_info.json beside the saved
+    model and tokenizer, then returns output_dir.
+    """
     splits = _load_splits(processed_dir)
     train_df = splits["train"][["text", "label_id"]].rename(columns={"label_id": "labels"})
     val_df = splits["val"][["text", "label_id"]].rename(columns={"label_id": "labels"})
