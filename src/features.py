@@ -49,7 +49,12 @@ def _vader() -> SentimentIntensityAnalyzer:
 
 
 def extract_text_features(text: str) -> dict[str, float | int]:
-    """Extract numeric features from a single text sample."""
+    """Extract numeric features from a single text sample.
+
+    None and NaN are treated as empty text. Returns length and punctuation
+    counts, the uppercase-letter ratio, emoji and URL flags, and the four
+    VADER polarity scores (vader_neg, vader_neu, vader_pos, vader_compound).
+    """
     if text is None or (isinstance(text, float) and pd.isna(text)):
         text = ""
     text = str(text)
