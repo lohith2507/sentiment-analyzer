@@ -72,6 +72,14 @@ def normalize_for_model(text: object) -> str:
 
 
 def _base_frame(df: pd.DataFrame, source: str) -> pd.DataFrame:
+    """Repair and normalize one source into the shared column layout.
+
+    ``corruption`` is the replacement-character ratio of the original
+    ``text_raw``, measured before repair removes those runs. ``text_raw``
+    is the repaired text and ``text`` is the normalized form the model
+    trains on. Every row is tagged with ``source``. Returns ``text``,
+    ``text_raw``, ``sentiment``, ``source``, and ``corruption``.
+    """
     df = df.copy()
     original = df["text_raw"].astype(str)
     # Measured before repair, since repair removes the evidence of corruption.
