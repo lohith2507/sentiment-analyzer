@@ -44,6 +44,11 @@ def ensure_nltk_data() -> None:
 
 @lru_cache(maxsize=1)
 def _vader() -> SentimentIntensityAnalyzer:
+    """Return the shared VADER analyzer, downloading its lexicon on first use.
+
+    The analyzer is cached for the process, so repeated feature extraction
+    does not rebuild it.
+    """
     ensure_nltk_data()
     return SentimentIntensityAnalyzer()
 
