@@ -36,6 +36,12 @@ DEFAULT_BASE_MODEL = "distilbert-base-uncased"
 
 
 def _compute_metrics(eval_pred):
+    """Score one evaluation pass for the Trainer.
+
+    ``eval_pred`` is the ``(logits, labels)`` pair Hugging Face passes in.
+    Returns accuracy and macro F1. Macro F1 is the metric used to keep the
+    best checkpoint (``metric_for_best_model="f1_macro"``).
+    """
     logits, labels = eval_pred
     preds = np.argmax(logits, axis=-1)
     return {
