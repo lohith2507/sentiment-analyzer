@@ -168,7 +168,15 @@ def load_merged(
     min_words: int = MIN_WORDS,
     return_stats: bool = False,
 ) -> pd.DataFrame | tuple[pd.DataFrame, dict[str, int]]:
-    """Merge both sources into one labelled frame."""
+    """Load YouTube comments and McDonald's reviews into one labelled frame.
+
+    Both sources are repaired and normalized before they are concatenated.
+    Cleaning runs by default (corrupted text, short rows, conflicting labels,
+    and duplicates); pass ``clean=False`` to skip it. ``drop_three_star`` is
+    forwarded to the McDonald's loader, and ``min_words`` to cleaning.
+    Adds ``label_id`` from ``LABEL2ID``. When ``return_stats=True``, also
+    returns the cleaning counts from ``clean_frame``.
+    """
     frames = [
         load_youtube(youtube_path),
         load_mcdonalds(mcdonalds_path, drop_three_star=drop_three_star),
