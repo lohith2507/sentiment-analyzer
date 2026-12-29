@@ -16,6 +16,13 @@ from src.features import build_feature_frame, save_feature_file
 
 
 def main() -> None:
+    """Clean the merged datasets, write the splits, and optionally build features.
+
+    Reads ``--output-dir`` (default ``processed/``), ``--drop-three-star``,
+    ``--min-words`` (default 2), and ``--skip-features``. Prints the cleaning
+    counts, split sizes, and the train sentiment and source distributions.
+    Unless ``--skip-features`` is set, also writes ``train_features.csv``.
+    """
     parser = argparse.ArgumentParser(description="Prepare sentiment training data")
     parser.add_argument("--output-dir", type=Path, default=PROCESSED_DIR)
     parser.add_argument(
