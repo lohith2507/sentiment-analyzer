@@ -136,6 +136,12 @@ def evaluate(
 
 
 def main() -> None:
+    """Parse CLI flags and evaluate the saved model on the held-out test CSV.
+
+    ``--test-path`` defaults to ``processed/test.csv`` and ``--model-dir`` to
+    ``models/sentiment-distilbert/``. ``--batch-size`` and ``--max-length``
+    control inference batches and token truncation.
+    """
     parser = argparse.ArgumentParser(description="Evaluate sentiment classifier")
     parser.add_argument("--test-path", type=Path, default=PROCESSED_DIR / "test.csv")
     parser.add_argument("--model-dir", type=Path, default=DEFAULT_MODEL_DIR)
